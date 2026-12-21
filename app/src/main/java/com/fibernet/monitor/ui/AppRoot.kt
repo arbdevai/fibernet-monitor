@@ -2,11 +2,18 @@ package com.fibernet.monitor.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fibernet.monitor.data.network.RouterApiClient
 import com.fibernet.monitor.data.preferences.AppPreferences
@@ -96,17 +103,50 @@ fun AppRoot(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        // Each screen has its own Scaffold + TopAppBar that already applies
+        // the status-bar inset. Zeroing it here stops the inset being counted
+        // twice, which pushed every TopAppBar far below the status bar.
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface,
-                tonalElevation = 8.dp
+            // Floating pill navbar: the active tab expands to icon + label,
+            // the rest stay icon-only.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
-                NavDestination.values().forEach { destination ->
-                    val isSelected = currentDestination == destination
-                    NavigationBarItem(
-                        selected = isSelected,
-                        onClick = { currentDestination = destination },
-                        icon = {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                            shape = RoundedCornerShape(999.dp)
+                        )
+                        .padding(6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    NavDestination.values().forEach { destination ->
+                        val isSelected = currentDestination == destination
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(
+                                    if (isSelected) CrimsonPrimary else Color.Transparent
+                                )
+                                .clickable { currentDestination = destination }
+                                .animateContentSize()
+                                .padding(
+                                    horizontal = if (isSelected) 16.dp else 13.dp,
+                                    vertical = 10.dp
+                                ),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
                             BadgedBox(
                                 badge = {
                                     if (destination == NavDestination.SETTINGS && hasUpdate) {
@@ -116,19 +156,25 @@ fun AppRoot(
                             ) {
                                 Icon(
                                     imageVector = destination.icon,
-                                    contentDescription = destination.title
+                                    contentDescription = destination.title,
+                                    tint = if (isSelected) {
+                                        Color.White
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    modifier = Modifier.size(22.dp)
                                 )
                             }
-                        },
-                        label = { Text(destination.title) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color.White,
-                            selectedTextColor = CrimsonPrimary,
-                            indicatorColor = CrimsonPrimary,
-                            unselectedIconColor = MaterialTheme.colorScheme.outline,
-                            unselectedTextColor = MaterialTheme.colorScheme.outline
-                        )
-                    )
+                            if (isSelected) {
+                                Text(
+                                    text = destination.title,
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

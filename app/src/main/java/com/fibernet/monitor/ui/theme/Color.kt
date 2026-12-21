@@ -14,19 +14,21 @@ val CrimsonContainerDark = Color(0xFF93000A)
 val OnCrimsonContainerDark = Color(0xFFFFDAD6)
 
 // Neutral Backgrounds & Surfaces
-val LightBackground = Color(0xFFFBF8F8)
+// True neutrals: crimson lives only in the brand/accent colors above,
+// so it no longer leaks a reddish tint across every surface.
+val LightBackground = Color(0xFFFAFAFA)
 val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFF4DDDA)
-val LightOutline = Color(0xFF857371)
-val LightOnSurface = Color(0xFF201A1A)
-val LightOnSurfaceVariant = Color(0xFF534341)
+val LightSurfaceVariant = Color(0xFFF0F0F1)
+val LightOutline = Color(0xFF71717A)
+val LightOnSurface = Color(0xFF18181B)
+val LightOnSurfaceVariant = Color(0xFF52525B)
 
-val DarkBackground = Color(0xFF161010)
-val DarkSurface = Color(0xFF1E1616)
-val DarkSurfaceVariant = Color(0xFF332524)
-val DarkOutline = Color(0xFFA08C8A)
-val DarkOnSurface = Color(0xFFECE0DF)
-val DarkOnSurfaceVariant = Color(0xFFD8C2BF)
+val DarkBackground = Color(0xFF0F0F10)
+val DarkSurface = Color(0xFF1A1A1C)
+val DarkSurfaceVariant = Color(0xFF242426)
+val DarkOutline = Color(0xFFA1A1AA)
+val DarkOnSurface = Color(0xFFF4F4F5)
+val DarkOnSurfaceVariant = Color(0xFFA1A1AA)
 
 // Functional Status Colors
 val SignalExcellent = Color(0xFF16A34A) // > -65 dBm
