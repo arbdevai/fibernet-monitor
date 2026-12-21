@@ -39,7 +39,7 @@ fun AppUpdateDialog(
             AlertDialog(
                 onDismissRequest = onDismiss,
                 modifier = modifier,
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(16.dp),
                 icon = {
                     Box(
                         modifier = Modifier
@@ -69,7 +69,7 @@ fun AppUpdateDialog(
                         )
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceVariant,
@@ -78,7 +78,7 @@ fun AppUpdateDialog(
                                 Text(
                                     text = "v${info.currentVersion}",
                                     style = MaterialTheme.typography.labelMedium,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
@@ -91,7 +91,7 @@ fun AppUpdateDialog(
                                     text = info.latestVersion,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                     color = Color.White
                                 )
                             }
@@ -192,7 +192,7 @@ fun AppUpdateDialog(
             AlertDialog(
                 onDismissRequest = { /* Don't dismiss while downloading */ },
                 modifier = modifier,
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(16.dp),
                 icon = {
                     Box(
                         modifier = Modifier
@@ -220,7 +220,7 @@ fun AppUpdateDialog(
                 text = {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         LinearProgressIndicator(
                             progress = { (percent / 100f).coerceIn(0f, 1f) },
@@ -267,7 +267,7 @@ fun AppUpdateDialog(
             AlertDialog(
                 onDismissRequest = onDismiss,
                 modifier = modifier,
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(16.dp),
                 icon = {
                     Box(
                         modifier = Modifier
@@ -323,7 +323,7 @@ fun AppUpdateDialog(
             AlertDialog(
                 onDismissRequest = onDismiss,
                 modifier = modifier,
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(16.dp),
                 icon = {
                     Box(
                         modifier = Modifier

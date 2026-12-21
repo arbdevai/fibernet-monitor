@@ -126,7 +126,7 @@ fun AppRoot(
                             color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
                             shape = RoundedCornerShape(999.dp)
                         )
-                        .padding(6.dp),
+                        .padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -145,7 +145,7 @@ fun AppRoot(
                                     vertical = 10.dp
                                 ),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             BadgedBox(
                                 badge = {

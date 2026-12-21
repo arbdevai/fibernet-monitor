@@ -63,8 +63,8 @@ fun DeviceCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Header Baris 1: Icon, Nama Perangkat, Badge Frekuensi
             Row(
@@ -98,7 +98,7 @@ fun DeviceCard(
                     )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.padding(top = 2.dp)
                     ) {
                         // Online indicator dot
@@ -149,7 +149,7 @@ fun DeviceCard(
                 ) {
                     Text(
                         text = "IP ADDRESS",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                         color = MaterialTheme.colorScheme.outline
                     )
                     Text(
@@ -171,7 +171,7 @@ fun DeviceCard(
                 ) {
                     Text(
                         text = "MAC ADDRESS",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                         color = MaterialTheme.colorScheme.outline
                     )
                     Text(

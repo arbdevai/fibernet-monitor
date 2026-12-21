@@ -13,8 +13,8 @@ android {
         applicationId = "com.fibernet.monitor"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.3.0"
+        versionCode = 16
+        versionName = "1.3.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -87,16 +87,11 @@ dependencies {
     implementation(libs.androidx.datastore)
 
     // Networking & Serialization
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 
     // Image & Media
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
 
     // Utilities
     implementation(libs.zxing.core)

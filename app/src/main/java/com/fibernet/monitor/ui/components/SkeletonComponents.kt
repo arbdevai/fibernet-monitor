@@ -68,18 +68,18 @@ fun DashboardSkeleton(
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // 1. Router Status Banner Skeleton
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -88,20 +88,20 @@ fun DashboardSkeleton(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(10.dp))
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(12.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             SkeletonBox(modifier = Modifier.size(width = 130.dp, height = 18.dp))
                             SkeletonBox(modifier = Modifier.size(width = 90.dp, height = 12.dp))
                         }
                     }
-                    SkeletonBox(modifier = Modifier.size(width = 75.dp, height = 26.dp), shape = RoundedCornerShape(13.dp))
+                    SkeletonBox(modifier = Modifier.size(width = 75.dp, height = 26.dp), shape = RoundedCornerShape(12.dp))
                 }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     SkeletonBox(modifier = Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(12.dp))
                     SkeletonBox(modifier = Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(12.dp))
@@ -112,7 +112,7 @@ fun DashboardSkeleton(
         // 2. Traffic Monitor Card Skeleton
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
         ) {
@@ -130,7 +130,7 @@ fun DashboardSkeleton(
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     SkeletonBox(modifier = Modifier.weight(1f).height(64.dp), shape = RoundedCornerShape(12.dp))
                     SkeletonBox(modifier = Modifier.weight(1f).height(64.dp), shape = RoundedCornerShape(12.dp))
@@ -142,7 +142,7 @@ fun DashboardSkeleton(
         // 3. Optical Status Card Skeleton
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
         ) {
@@ -153,11 +153,11 @@ fun DashboardSkeleton(
                 SkeletonBox(modifier = Modifier.size(width = 150.dp, height = 16.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    SkeletonBox(modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(10.dp))
-                    SkeletonBox(modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(10.dp))
-                    SkeletonBox(modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(10.dp))
+                    SkeletonBox(modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(12.dp))
+                    SkeletonBox(modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(12.dp))
+                    SkeletonBox(modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(12.dp))
                 }
             }
         }
@@ -182,14 +182,14 @@ fun DeviceCardSkeleton(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(12.dp))
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SkeletonBox(modifier = Modifier.size(width = 140.dp, height = 16.dp))
                 SkeletonBox(modifier = Modifier.size(width = 180.dp, height = 12.dp))
@@ -216,7 +216,7 @@ fun WifiControlSkeleton(
         // WPS Card Skeleton
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
         ) {
@@ -227,12 +227,12 @@ fun WifiControlSkeleton(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(10.dp))
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(12.dp))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SkeletonBox(modifier = Modifier.size(width = 110.dp, height = 16.dp))
                     SkeletonBox(modifier = Modifier.size(width = 170.dp, height = 12.dp))
                 }
-                SkeletonBox(modifier = Modifier.size(width = 80.dp, height = 36.dp), shape = RoundedCornerShape(10.dp))
+                SkeletonBox(modifier = Modifier.size(width = 80.dp, height = 36.dp), shape = RoundedCornerShape(12.dp))
             }
         }
     }
@@ -244,13 +244,13 @@ fun WifiRadioCardSkeleton(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -259,10 +259,10 @@ fun WifiRadioCardSkeleton(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    SkeletonBox(modifier = Modifier.size(38.dp), shape = RoundedCornerShape(10.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SkeletonBox(modifier = Modifier.size(38.dp), shape = RoundedCornerShape(12.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SkeletonBox(modifier = Modifier.size(width = 110.dp, height = 16.dp))
                         SkeletonBox(modifier = Modifier.size(width = 140.dp, height = 12.dp))
                     }
@@ -289,7 +289,7 @@ fun SecuritySkeleton(
         // Firewall Status Card Skeleton
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
         ) {
@@ -300,12 +300,12 @@ fun SecuritySkeleton(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(10.dp))
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                SkeletonBox(modifier = Modifier.size(42.dp), shape = RoundedCornerShape(12.dp))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SkeletonBox(modifier = Modifier.size(width = 130.dp, height = 16.dp))
                     SkeletonBox(modifier = Modifier.size(width = 190.dp, height = 12.dp))
                 }
-                SkeletonBox(modifier = Modifier.size(width = 70.dp, height = 26.dp), shape = RoundedCornerShape(13.dp))
+                SkeletonBox(modifier = Modifier.size(width = 70.dp, height = 26.dp), shape = RoundedCornerShape(12.dp))
             }
         }
 
@@ -322,18 +322,18 @@ fun SecuritySkeleton(
         repeat(3) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(14.dp),
+                        .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SkeletonBox(modifier = Modifier.size(width = 120.dp, height = 15.dp))
                         SkeletonBox(modifier = Modifier.size(width = 160.dp, height = 12.dp))
                     }

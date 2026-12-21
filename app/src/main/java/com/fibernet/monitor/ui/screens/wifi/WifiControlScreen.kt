@@ -472,7 +472,7 @@ private fun WifiAnalyzerContent(
                 Column(
                     modifier = Modifier.padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.LocationSearching,
@@ -493,7 +493,7 @@ private fun WifiAnalyzerContent(
                     Button(
                         onClick = onRequestPermission,
                         colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(12.dp)
                     ) {
                         Text("Grant Permission & Scan")
                     }
@@ -509,13 +509,13 @@ private fun WifiAnalyzerContent(
             }
 
             Card(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = CrimsonContainerLight),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -553,7 +553,7 @@ private fun WifiAnalyzerContent(
                         if (currentRouterCh != bestCh) {
                             Button(
                                 onClick = { viewModel.applyChannelToRouter(is5G = selectedSpectrumBand, channel = bestCh) },
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                             ) {
@@ -678,7 +678,7 @@ private fun WifiSignalMeterContent(
                 Column(
                     modifier = Modifier.padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
                         text = "Location Permission Required for Live Walk Test",
@@ -724,7 +724,7 @@ private fun WifiSignalMeterContent(
         } else {
             // Signal Speedometer / Gauge Card
             Card(
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -732,9 +732,9 @@ private fun WifiSignalMeterContent(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(20.dp),
+                        .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Text(
                         text = "REAL-TIME RSSI SIGNAL METER",
@@ -774,7 +774,7 @@ private fun WifiSignalMeterContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(10.dp)
-                            .clip(RoundedCornerShape(5.dp)),
+                            .clip(RoundedCornerShape(6.dp)),
                         color = when {
                             signal.rssiDbm >= -60 -> SignalExcellent
                             signal.rssiDbm >= -72 -> SignalGood
@@ -872,7 +872,7 @@ private fun ChannelRatingItemCard(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.weight(1f)
             ) {
                 Surface(
@@ -884,7 +884,7 @@ private fun ChannelRatingItemCard(
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = if (rating.isBestChoice) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
                     )
                 }
 
@@ -932,14 +932,14 @@ private fun ChannelRatingItemCard(
 @Composable
 private fun NearbyApItemCard(ap: AccessPointInfo) {
     Card(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(10.dp),
+                .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -974,7 +974,7 @@ private fun NearbyApItemCard(ap: AccessPointInfo) {
                         ap.rssiDbm >= -80 -> SignalGood
                         else -> SignalWeak
                     },
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }
         }
@@ -991,20 +991,20 @@ private fun SecondarySsidCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.weight(1f)
             ) {
                 Box(
@@ -1023,7 +1023,7 @@ private fun SecondarySsidCard(
                 }
 
                 Column {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = item.ssid.ifBlank { "SSID Slot ${item.index}" },
                             style = MaterialTheme.typography.titleSmall,
@@ -1038,7 +1038,7 @@ private fun SecondarySsidCard(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.White,
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                                fontSize = 9.sp
+                                fontSize = 11.sp
                             )
                         }
                     }
@@ -1050,7 +1050,7 @@ private fun SecondarySsidCard(
                 }
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (item.isSsidEnabled && item.ssid.isNotBlank()) {
                     IconButton(onClick = onShareQr) {
                         Icon(Icons.Rounded.QrCode, contentDescription = "QR Code", tint = CrimsonPrimary)
@@ -1113,7 +1113,7 @@ private fun WifiBandCard(
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                     )
                 }
 
@@ -1201,7 +1201,7 @@ private fun WifiBandCard(
             Divider(color = MaterialTheme.colorScheme.outlineVariant)
 
             // Transmit Power Selector
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -1211,7 +1211,7 @@ private fun WifiBandCard(
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     listOf(20, 40, 60, 80, 100).forEach { p ->
                         val selected = txPower == p
@@ -1267,7 +1267,7 @@ private fun WpsControlCard(
                 onClick = onTrigger,
                 enabled = !isActionInProgress && !wpsActive,
                 colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Rounded.Sensors, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))

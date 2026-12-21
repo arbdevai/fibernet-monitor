@@ -74,7 +74,7 @@ fun SettingsScreen(
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
             ) {
@@ -82,7 +82,7 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Text(
                         text = "ROUTER CREDENTIALS",
@@ -142,7 +142,7 @@ fun SettingsScreen(
                     )
 
                     // Interval Refresh
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = "AUTO-REFRESH INTERVAL",
                             style = MaterialTheme.typography.labelSmall,
@@ -176,12 +176,12 @@ fun SettingsScreen(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         OutlinedButton(
                             onClick = { viewModel.testConnection() },
                             enabled = !state.isTesting,
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f)
                         ) {
                             if (state.isTesting) {
@@ -198,7 +198,7 @@ fun SettingsScreen(
                             onClick = { viewModel.save() },
                             enabled = !state.isSaving,
                             colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f)
                         ) {
                             Text("Save Settings")
@@ -210,7 +210,7 @@ fun SettingsScreen(
             // In-App Updates & Version Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
             ) {
@@ -264,7 +264,7 @@ fun SettingsScreen(
                             )
                             OutlinedButton(
                                 onClick = { viewModel.checkForUpdates(context) },
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -329,7 +329,7 @@ fun SettingsScreen(
                             ) {
                                 Column(
                                     modifier = Modifier.padding(12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
@@ -360,7 +360,7 @@ fun SettingsScreen(
 
                             Button(
                                 onClick = { viewModel.downloadAndInstall(context, info) },
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -375,7 +375,7 @@ fun SettingsScreen(
                         }
                         is UpdateDownloadState.Downloading -> {
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -427,7 +427,7 @@ fun SettingsScreen(
                                 }
                                 Button(
                                     onClick = { viewModel.installDownloadedApk(context, uState.apkPath) },
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
@@ -443,7 +443,7 @@ fun SettingsScreen(
                         }
                         is UpdateDownloadState.Error -> {
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -478,7 +478,7 @@ fun SettingsScreen(
             // Connection Guide Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             ) {
                 Column(
