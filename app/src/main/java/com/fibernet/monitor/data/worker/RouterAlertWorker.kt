@@ -61,8 +61,10 @@ class RouterAlertWorker(
             val txPower = base.txPowerDbm
             val temp = base.temperatureCelsius
 
-            // Simpan riwayat optik ke DB lokal
-            db.insertOpticalRecord(rxPower, txPower, temp)
+            // Simpan riwayat optik ke DB lokal (hanya data yang benar-benar terbaca)
+            if (rxPower.isFinite()) {
+                db.insertOpticalRecord(rxPower, txPower, temp)
+            }
 
             // Peringatan Redaman Optik Drop (< -27.0 dBm)
             if (rxPower < -27.0 && rxPower > -50.0) {

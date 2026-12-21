@@ -129,11 +129,39 @@ fun TrafficMonitorCard(
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
                     .padding(horizontal = 8.dp, vertical = 6.dp)
             ) {
-                RealtimeSplineGraph(
-                    dataPoints = downHistory,
-                    lineColor = SignalExcellent,
-                    modifier = Modifier.fillMaxSize()
-                )
+                if (downHistory.isEmpty() && upHistory.isEmpty()) {
+                    // No measured points yet: say so instead of drawing
+                    // an invented curve.
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Mengumpulkan data trafik asli…",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.outline
+                        )
+                    }
+                } else {
+                    val sharedMax = max(
+                        downHistory.maxOrNull() ?: 0f,
+                        upHistory.maxOrNull() ?: 0f
+                    )
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        RealtimeSplineGraph(
+                            dataPoints = downHistory,
+                            lineColor = SignalExcellent,
+                            maxValue = sharedMax,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        RealtimeSplineGraph(
+                            dataPoints = upHistory,
+                            lineColor = CrimsonPrimary,
+                            maxValue = sharedMax,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                }
             }
 
             Divider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
@@ -269,12 +297,13 @@ private fun QuotaBox(
 private fun RealtimeSplineGraph(
     dataPoints: List<Float>,
     lineColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    maxValue: Float = 0f
 ) {
     Canvas(modifier = modifier) {
         if (dataPoints.isEmpty()) return@Canvas
 
-        val maxVal = max(dataPoints.maxOrNull() ?: 100f, 100f)
+        val maxVal = max(max(maxValue, dataPoints.maxOrNull() ?: 100f), 100f)
         val w = size.width
         val h = size.height
 
@@ -294,7 +323,17 @@ private fun RealtimeSplineGraph(
             strokeWidth = 1f
         )
 
-        val stepX = if (dataPoints.size > 1) w / (dataPoints.size - 1) else w
+        if (dataPoints.size == 1) {
+            val normalized = (dataPoints[0] / maxVal).coerceIn(0f, 1f)
+            drawCircle(
+                color = lineColor,
+                radius = 3.dp.toPx(),
+                center = Offset(w / 2f, h - (normalized * (h - 8.dp.toPx())) - 4.dp.toPx())
+            )
+            return@Canvas
+        }
+
+        val stepX = w / (dataPoints.size - 1)
 
         val path = Path()
         val fillPath = Path()

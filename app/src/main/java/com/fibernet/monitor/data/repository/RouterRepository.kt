@@ -166,6 +166,26 @@ class RouterRepository(
         }
     }
 
+    /**
+     * Fast tier of the dashboard polling: get_base_info only.
+     * Measured on the user's HG6045F3 (2026-12-22) at 225-542 ms and it
+     * already carries CPU/RAM/optics plus the PON byte counters, so the
+     * live traffic numbers never need the slower endpoints.
+     * Always bypasses the cache; the caller owns the interval.
+     */
+    suspend fun getBaseInfoFresh(): Result<BaseInfoResponse> {
+        val s = currentSettings()
+        val res = apiClient.getBaseInfo(s.routerIp, s.username, s.password)
+        if (res.isSuccess) {
+            val base = res.getOrNull()
+            if (base != null) {
+                cachedStatus = cachedStatus?.copy(baseInfo = base, isConnected = true)
+                statusCacheTime = System.currentTimeMillis()
+            }
+        }
+        return res
+    }
+
     suspend fun getMacFilterList(force: Boolean = false): Result<MacFilterInfo> {
         val now = System.currentTimeMillis()
         if (!force && cachedMacFilter != null && (now - macFilterCacheTime) < CACHE_TTL_MS) {

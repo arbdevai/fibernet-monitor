@@ -22,6 +22,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.fibernet.monitor.data.model.BaseInfoResponse
 import com.fibernet.monitor.data.model.WanItem
 import com.fibernet.monitor.data.repository.CombinedRouterStatus
@@ -40,6 +43,24 @@ fun DashboardScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    // Tiered polling only runs while this screen is actually visible:
+    // leaving the tab or turning the screen off pauses every tier.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> viewModel.setPollingActive(true)
+                Lifecycle.Event.ON_PAUSE -> viewModel.setPollingActive(false)
+                else -> {}
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            viewModel.setPollingActive(false)
+        }
+    }
 
     LaunchedEffect(state.errorMessage, state.successMessage) {
         state.errorMessage?.let {
@@ -123,9 +144,10 @@ fun DashboardScreen(
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
-                            val model = state.routerStatus.baseInfo.modelName.ifBlank { "HG6145F3" }
+                            val model = state.routerStatus.baseInfo.modelName
                             Text(
-                                text = "FiberHome $model • 192.168.1.1",
+                                text = listOf("FiberHome $model".trim(), state.routerIp)
+                                    .filter { it.isNotBlank() }.joinToString(" • "),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.outline
                             )
@@ -247,16 +269,16 @@ fun DashboardScreen(
                         RouterStatusBanner(
                             status = state.routerStatus,
                             totalDevices = state.devices.size,
-                            upSpeedKbps = state.totalUpKbps,
-                            downSpeedKbps = state.totalDownKbps
+                            upSpeedKbps = state.upSpeedKBps,
+                            downSpeedKbps = state.downSpeedKBps
                         )
                     }
 
                     // 2. Kartu Trafik Live & Akumulasi Kuota (GB)
                     item {
                         TrafficMonitorCard(
-                            downSpeedKbps = state.totalDownKbps,
-                            upSpeedKbps = state.totalUpKbps,
+                            downSpeedKbps = state.downSpeedKBps,
+                            upSpeedKbps = state.upSpeedKBps,
                             downHistory = state.downloadSpeedHistory,
                             upHistory = state.uploadSpeedHistory,
                             baseInfo = state.routerStatus.baseInfo
@@ -368,8 +390,8 @@ private fun RouterStatusBanner(
     downSpeedKbps: Long
 ) {
     val base = status.baseInfo
-    val modelName = base.modelName.ifBlank { "HG6145F3" }
-    val firmware = base.softwareVersion.ifBlank { "RP3441" }
+    val modelName = base.modelName
+    val firmware = base.softwareVersion
     val uptimeFormatted = base.uptimeFormatted.ifBlank { "Online" }
 
     Card(
@@ -395,13 +417,16 @@ private fun RouterStatusBanner(
                 ) {
                     Column {
                         Text(
-                            text = "FiberHome $modelName",
+                            text = "FiberHome $modelName".trim(),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         Text(
-                            text = "Firmware $firmware • SN: ${base.serialNumber}",
+                            text = listOf(
+                                if (firmware.isNotBlank()) "Firmware $firmware" else "",
+                                if (base.serialNumber.isNotBlank()) "SN: ${base.serialNumber}" else ""
+                            ).filter { it.isNotBlank() }.joinToString(" • "),
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.White.copy(alpha = 0.85f)
                         )
@@ -461,7 +486,11 @@ private fun RouterStatusBanner(
                     )
                     StatMetric(
                         label = "PON DOWNLOAD",
-                        value = "%.1f MB".format(base.ponDownloadedMb),
+                        value = if (base.ponDownloadedMb >= 1024.0) {
+                            "%.2f GB".format(base.ponDownloadedGb)
+                        } else {
+                            "%.1f MB".format(base.ponDownloadedMb)
+                        },
                         icon = Icons.Rounded.Download
                     )
                 }
@@ -474,11 +503,13 @@ private fun RouterStatusBanner(
 private fun OpticalStatusCard(baseInfo: BaseInfoResponse) {
     val rxPower = baseInfo.rxPowerDbm
     val rxColor = when {
+        !rxPower.isFinite() -> Color.Gray
         rxPower >= -24.0 && rxPower <= -8.0 -> SignalExcellent
         rxPower > -27.0 && rxPower < -24.0 -> SignalGood
         else -> SignalWeak
     }
     val rxStatusLabel = when {
+        !rxPower.isFinite() -> "Unknown"
         rxPower >= -24.0 && rxPower <= -8.0 -> "Optimal"
         rxPower > -27.0 && rxPower < -24.0 -> "Acceptable"
         else -> "Poor / High Loss"

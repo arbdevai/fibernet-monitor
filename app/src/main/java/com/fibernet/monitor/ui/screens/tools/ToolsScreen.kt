@@ -670,7 +670,8 @@ private fun MlabSpeedtestCard(
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("LATENCY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
                             Text(
-                                text = "%.0f ms".format(finalResult?.pingMs ?: progress?.pingMs ?: 0.0),
+                                text = (finalResult?.pingMs ?: progress?.pingMs ?: 0.0)
+                                    .let { if (it > 0.0) "%.0f ms".format(it) else "—" },
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold
                             )

@@ -169,7 +169,7 @@ data class DeviceInfoResponse(
     @SerialName("sessionid") val sessionId: String = "",
     @Serializable(with = FlexibleIntSerializer::class)
     @SerialName("session_valid") val sessionValid: Int = 0,
-    @SerialName("ModelName") val modelName: String = "HG6145F3",
+    @SerialName("ModelName") val modelName: String = "",
     @SerialName("SoftwareVersion") val softwareVersion: String = "",
     @SerialName("operator_name") val operatorName: String = "IDN_SURGE",
     @SerialName("wifi_cap") val wifiCap: String = "1",
@@ -183,7 +183,7 @@ data class BaseInfoResponse(
     @SerialName("sessionid") val sessionId: String = "",
     @Serializable(with = FlexibleIntSerializer::class)
     @SerialName("session_valid") val sessionValid: Int = 0,
-    @SerialName("ModelName") val modelName: String = "HG6145F3",
+    @SerialName("ModelName") val modelName: String = "",
     @SerialName("HardwareVersion") val hardwareVersion: String = "",
     @SerialName("SoftwareVersion") val softwareVersion: String = "",
     @SerialName("SerialNumber") val serialNumber: String = "",
@@ -194,7 +194,7 @@ data class BaseInfoResponse(
     @SerialName("uptime") val uptimeSeconds: String = "0",
     @SerialName("brmac") val bridgeMac: String = "",
     @SerialName("cpu_usage") val cpuUsage: String = "0",
-    @SerialName("mem_total") val memTotalKb: String = "524288",
+    @SerialName("mem_total") val memTotalKb: String = "0",
     @SerialName("mem_free") val memFreeKb: String = "0",
     @SerialName("flash_usage") val flashUsage: String = "0",
     @SerialName("txpower") val txPowerRaw: String = "0.0",
@@ -208,7 +208,7 @@ data class BaseInfoResponse(
     @SerialName("ponPacketsReceived") val ponPacketsReceived: String = "0"
 ) {
     val rxPowerDbm: Double
-        get() = rxPowerRaw.toDoubleOrNull() ?: -40.0
+        get() = rxPowerRaw.toDoubleOrNull() ?: Double.NaN
 
     val txPowerDbm: Double
         get() = txPowerRaw.toDoubleOrNull() ?: 0.0
@@ -224,7 +224,7 @@ data class BaseInfoResponse(
 
     val ramUsagePercent: Int
         get() {
-            val total = memTotalKb.toDoubleOrNull() ?: 524288.0
+            val total = memTotalKb.toDoubleOrNull() ?: 0.0
             val free = memFreeKb.toDoubleOrNull() ?: 0.0
             if (total <= 0) return 0
             val used = total - free

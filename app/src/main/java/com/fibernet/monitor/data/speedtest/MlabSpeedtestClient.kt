@@ -117,7 +117,9 @@ class MlabSpeedtestClient(
             onProgress(progress)
         }
 
-        val finalPing = if (estimatedPing > 0.0) estimatedPing else 24.0
+        // 0.0 means the ping was never measured; the UI shows "—" for it.
+        // Never substitute an invented number.
+        val finalPing = estimatedPing
 
         val finalResult = SpeedtestFinalResult(
             downloadMbps = (downloadResult * 100.0).roundToInt() / 100.0,
